@@ -1,0 +1,28 @@
+[project]
+name = "study-coach-agent"
+version = "0.1.0"
+description = "AI Study Coach powered by Memori v3, LangGraph, OpenAI, and Streamlit."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-openai>=0.2.14",
+    "langgraph>=0.2.60",
+    "memori>=3.3.5",
+    "openai>=1.58.1",
+    "psycopg[binary]>=3.2.3",
+    "python-dotenv>=1.0.1",
+    "sqlalchemy>=2.0.36",
+    "streamlit>=1.41.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.4",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

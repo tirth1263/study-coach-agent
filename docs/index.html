@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Study Coach with Memori & LangGraph</title>
+  <meta name="description" content="An AI study coach that plans learning, verifies understanding, and remembers progress with Memori and LangGraph.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #5f6b7a;
+      --line: #dbe3ee;
+      --panel: #ffffff;
+      --soft: #eef7f1;
+      --accent: #168a5f;
+      --accent-2: #2563eb;
+      --warm: #f59e0b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f8fafc; }
+    header {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(248,250,252,.96), rgba(248,250,252,.78) 52%, rgba(248,250,252,.25)),
+        url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1800&q=80") center/cover;
+    }
+    nav, .hero, main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    nav { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 22px 0; font-weight: 700; }
+    nav a { color: var(--ink); text-decoration: none; margin-left: 18px; }
+    h1 { font-size: clamp(3rem, 8vw, 6.8rem); line-height: .92; margin: 0; max-width: 820px; letter-spacing: 0; }
+    .hero p { color: var(--muted); font-size: 1.22rem; line-height: 1.7; max-width: 670px; margin: 28px 0; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .button { border: 1px solid var(--ink); background: var(--ink); color: white; padding: 13px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+    .button.secondary { background: white; color: var(--ink); }
+    section { padding: 72px 0; }
+    h2 { font-size: 2.2rem; margin: 0 0 18px; }
+    .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 740px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; box-shadow: 0 18px 45px rgba(23,32,51,.06); }
+    .card strong { display: block; font-size: 1.05rem; margin-bottom: 8px; }
+    .card p, li { color: var(--muted); line-height: 1.6; }
+    .band { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .step { border-left: 4px solid var(--accent); background: var(--soft); padding: 18px; border-radius: 8px; min-height: 150px; }
+    code { background: #e8eef7; padding: 2px 6px; border-radius: 6px; }
+    pre { overflow: auto; background: #111827; color: #f8fafc; border-radius: 8px; padding: 18px; line-height: 1.55; }
+    footer { padding: 36px 20px; text-align: center; color: var(--muted); }
+    @media (max-width: 760px) {
+      header { min-height: 88vh; }
+      nav { position: static; width: min(100% - 32px, 1120px); }
+      nav div:last-child { display: none; }
+      .hero, main > section { width: min(100% - 32px, 1120px); }
+      .grid, .flow { grid-template-columns: 1fr; }
+      h1 { font-size: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div>AI Study Coach</div>
+      <div>
+        <a href="#features">Features</a>
+        <a href="#stack">Stack</a>
+        <a href="#deploy">Deploy</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1>AI Study Coach with Memori & LangGraph</h1>
+      <p>Plan smarter study sessions, verify real understanding with a multi-step LangGraph flow, and remember every useful learning signal through Memori-backed structured memory.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/tirth1263/study-coach-agent">View GitHub Repo</a>
+        <a class="button secondary" href="#deploy">Run the App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="features">
+      <h2>Built for Actual Learning</h2>
+      <p class="lead">The coach turns everyday study logs into durable evidence: what you studied, how hard it felt, what your notes suggest, how well you likely understood it, and what to do next.</p>
+      <div class="grid">
+        <div class="card"><strong>Structured study plan</strong><p>Capture goals, timeframe, subjects, weekly hours, and preferred resource formats in reusable learner memory.</p></div>
+        <div class="card"><strong>Verification flow</strong><p>Generate quiz questions, prompt self-explanation, evaluate understanding, and recommend the next practice step.</p></div>
+        <div class="card"><strong>Memory chat</strong><p>Ask about weak topics, learning patterns, resource effectiveness, and progress across sessions.</p></div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section>
+        <h2>LangGraph Flow</h2>
+        <div class="flow">
+          <div class="step"><strong>1. Session input</strong><p>Topic, resource type, difficulty, mood, duration, and notes.</p></div>
+          <div class="step"><strong>2. Quiz generation</strong><p>Three to five focused questions for retrieval practice.</p></div>
+          <div class="step"><strong>3. Self explanation</strong><p>A prompt that forces plain-language understanding.</p></div>
+          <div class="step"><strong>4. Evaluation</strong><p>Score, feedback, and a practical next step saved to memory.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="stack">
+      <h2>Production-Ready Stack</h2>
+      <div class="grid">
+        <div class="card"><strong>Memori v3</strong><p>Registers the OpenAI client for agent-native memory and attribution.</p></div>
+        <div class="card"><strong>CockroachDB</strong><p>Uses a Postgres-compatible SQLAlchemy URL through <code>MEMORI_DB_URL</code>.</p></div>
+        <div class="card"><strong>Streamlit</strong><p>Fast Python UI for planning, session logging, and reflective memory chat.</p></div>
+      </div>
+    </section>
+
+    <section id="deploy">
+      <h2>Install & Deploy</h2>
+      <p class="lead">Clone the repository, add your API keys and database URL, then run the Streamlit app locally or publish it on Streamlit Community Cloud, Render, or Railway.</p>
+      <pre><code>uv sync
+cp .env.example .env
+uv run streamlit run app.py</code></pre>
+    </section>
+  </main>
+
+  <footer>Designed and built for learners who want proof, not just progress bars.</footer>
+</body>
+</html>
